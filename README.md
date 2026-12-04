@@ -47,9 +47,8 @@ To change the phone number, search `index.html` for `9728005093` and `(972) 800-
 The current background is a free stock photo, not his truck.
 - Take a wide photo of his F-150 in good daylight, with the front of the truck on the right side of the picture
 - Replace `images/f150.jpg` with the new photo (keep the same file name)
-- Then remove the "Truck photo: Alexander-93…" credit line at the bottom of `index.html`
 
-> While the stock photo is used, **keep the credit line**: the photo's license (CC BY-SA 4.0) requires it.
+> The current stock photo's license (CC BY-SA 4.0) asks for a photographer credit on the site. That credit was removed from the page, so replacing the photo with his own is the cleanest fix.
 
 ### 3. Get a custom domain (optional, about $10–12/year)
 For a short address like `zelautorescue.com`:
