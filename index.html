@@ -43,7 +43,6 @@
   .zel .zg { color: #1fae4b; }
   .zel .zy { color: #ffd400; }
   .logo .zel, .hero h1 .zel { text-shadow: 0 1px 0 rgba(0,0,0,.35); }
-  .hero-photo { display: none; }
   .nav-call {
     background: var(--orange); color: #fff; text-decoration: none;
     padding: 8px 16px; border-radius: 999px; font-weight: 700; white-space: nowrap;
@@ -167,10 +166,15 @@
   @media (max-width: 800px) {
     .form-wrap { grid-template-columns: 1fr; }
     .row { grid-template-columns: 1fr; }
-    /* Phones: show the full truck photo above the text so nothing covers it */
-    .hero { display: block; min-height: 0; background: var(--dark); }
-    .hero-photo { display: block; width: 100%; height: auto; }
-    .hero-inner { padding: 28px 20px 40px; }
+    /* Phones: truck stays a background; text sits on top, plate stays clear at the bottom */
+    .hero {
+      display: block; min-height: 0;
+      background:
+        linear-gradient(to top, rgba(10,12,15,0) 0, rgba(10,12,15,0) 30vw, rgba(10,12,15,.8) 60vw, rgba(10,12,15,.92) 100%),
+        url("images/f150.jpg") right bottom / 240vw auto no-repeat,
+        var(--dark);
+    }
+    .hero-inner { padding: 28px 20px 48vw; }
     .hero p { font-size: 1.05rem; }
     .nav { padding: 10px 14px; }
     .logo { font-size: 1.05rem; }
@@ -189,7 +193,6 @@
 
 <!-- HERO: F-150 background -->
 <section class="hero">
-  <img class="hero-photo" src="images/f150.jpg" alt="Zel Auto Rescue Ford F-150 truck" width="1920" height="1139">
   <div class="hero-inner">
     <div class="badge">🚨 24/7 Roadside Help · Dallas–Fort Worth</div>
     <h1>Stuck on the road?<br><span class="zel"><b class="zg">Z</b><b class="zy">E</b><b class="zg">L</b></span> <span>Auto Rescue</span> is on the way.</h1>
