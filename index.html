@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zel Auto Rescue | Roadside Assistance in DFW</title>
-<meta name="description" content="Zel Auto Rescue – fast roadside assistance across Dallas–Fort Worth. Jump starts, tire changes, lockouts, fuel delivery and more. Call (752) 800-5093.">
+<meta name="description" content="Zel Auto Rescue – fast roadside assistance across Dallas–Fort Worth. Jump starts, tire changes, lockouts, fuel delivery and more. Call (972) 800-5093.">
 <style>
   :root {
     --orange: #ff7a00;
@@ -39,6 +39,11 @@
   }
   .logo { font-weight: 800; font-size: 1.3rem; letter-spacing: .5px; text-decoration: none; }
   .logo span { color: var(--orange); }
+  .zel b { font-weight: 900; }
+  .zel .zg { color: #1fae4b; }
+  .zel .zy { color: #ffd400; }
+  .logo .zel, .hero h1 .zel { text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+  .hero-photo { display: none; }
   .nav-call {
     background: var(--orange); color: #fff; text-decoration: none;
     padding: 8px 16px; border-radius: 999px; font-weight: 700; white-space: nowrap;
@@ -162,7 +167,14 @@
   @media (max-width: 800px) {
     .form-wrap { grid-template-columns: 1fr; }
     .row { grid-template-columns: 1fr; }
-    .hero { min-height: 80vh; background-position: 65% center; }
+    /* Phones: show the full truck photo above the text so nothing covers it */
+    .hero { display: block; min-height: 0; background: var(--dark); }
+    .hero-photo { display: block; width: 100%; height: auto; }
+    .hero-inner { padding: 28px 20px 40px; }
+    .hero p { font-size: 1.05rem; }
+    .nav { padding: 10px 14px; }
+    .logo { font-size: 1.05rem; }
+    .nav-call { padding: 8px 12px; font-size: .9rem; }
   }
 </style>
 </head>
@@ -170,20 +182,21 @@
 
 <header>
   <div class="nav">
-    <a href="#" class="logo">ZEL <span>AUTO RESCUE</span></a>
-    <a href="tel:+17528005093" class="nav-call">📞 (752) 800-5093</a>
+    <a href="#" class="logo"><span class="zel"><b class="zg">Z</b><b class="zy">E</b><b class="zg">L</b></span> <span>AUTO RESCUE</span></a>
+    <a href="tel:+19728005093" class="nav-call">📞 (972) 800-5093</a>
   </div>
 </header>
 
 <!-- HERO: F-150 background -->
 <section class="hero">
+  <img class="hero-photo" src="images/f150.jpg" alt="Zel Auto Rescue Ford F-150 truck" width="1920" height="1139">
   <div class="hero-inner">
     <div class="badge">🚨 24/7 Roadside Help · Dallas–Fort Worth</div>
-    <h1>Stuck on the road?<br><span>Zel Auto Rescue</span> is on the way.</h1>
+    <h1>Stuck on the road?<br><span class="zel"><b class="zg">Z</b><b class="zy">E</b><b class="zg">L</b></span> <span>Auto Rescue</span> is on the way.</h1>
     <p>Dead battery, flat tire, locked out? We come to you anywhere in the DFW area — fast, friendly and fairly priced.</p>
     <div class="btn-row">
-      <a href="tel:+17528005093" class="btn btn-call">📞 Call Now</a>
-      <a href="https://wa.me/17528005093?text=Hi%20Zel%20Auto%20Rescue%2C%20I%20need%20roadside%20help." target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+      <a href="tel:+19728005093" class="btn btn-call">📞 Call Now</a>
+      <a href="https://wa.me/19728005093?text=Hi%20Zel%20Auto%20Rescue%2C%20I%20need%20roadside%20help." target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
       <a href="#request" class="btn btn-outline">Request Service</a>
     </div>
   </div>
@@ -292,7 +305,7 @@
             <div class="btn-row">
               <a id="sendWa" class="btn btn-wa" target="_blank" rel="noopener">💬 Send via WhatsApp</a>
               <a id="sendSms" class="btn btn-outline">✉️ Send via Text</a>
-              <a href="tel:+17528005093" class="btn btn-call">📞 Call</a>
+              <a href="tel:+19728005093" class="btn btn-call">📞 Call</a>
             </div>
           </div>
         </div>
@@ -307,8 +320,8 @@
           <h3>Need help right now?</h3>
           <p style="margin-bottom:14px;">Call or WhatsApp us directly — we answer fast.</p>
           <div class="btn-row">
-            <a href="tel:+17528005093" class="btn btn-call">📞 (752) 800-5093</a>
-            <a href="https://wa.me/17528005093" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+            <a href="tel:+19728005093" class="btn btn-call">📞 (972) 800-5093</a>
+            <a href="https://wa.me/19728005093" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
           </div>
         </div>
         <div class="card">
@@ -321,19 +334,19 @@
 </section>
 
 <footer>
-  <p><strong>Zel Auto Rescue</strong> · Roadside Assistance · Dallas–Fort Worth, TX</p>
-  <p>📞 <a href="tel:+17528005093">(752) 800-5093</a> · 💬 <a href="https://wa.me/17528005093" target="_blank" rel="noopener">WhatsApp</a></p>
+  <p><strong><span class="zel"><b class="zg">Z</b><b class="zy">E</b><b class="zg">L</b></span> Auto Rescue</strong> · Roadside Assistance · Dallas–Fort Worth, TX</p>
+  <p>📞 <a href="tel:+19728005093">(972) 800-5093</a> · 💬 <a href="https://wa.me/19728005093" target="_blank" rel="noopener">WhatsApp</a></p>
   <p style="margin-top:8px;">$20 cancellation fee applies after dispatch. © <span id="year"></span> Zel Auto Rescue</p>
   <p style="margin-top:6px;font-size:.8rem;">Truck photo: <a href="https://commons.wikimedia.org/wiki/File:Ford_F-150_(thirteenth_generation)_IMG_0504.jpg" target="_blank" rel="noopener">Alexander-93</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> (license plate edited)</p>
 </footer>
 
 <div class="float">
-  <a href="https://wa.me/17528005093" target="_blank" rel="noopener" class="f-wa" aria-label="WhatsApp">💬</a>
-  <a href="tel:+17528005093" class="f-call" aria-label="Call">📞</a>
+  <a href="https://wa.me/19728005093" target="_blank" rel="noopener" class="f-wa" aria-label="WhatsApp">💬</a>
+  <a href="tel:+19728005093" class="f-call" aria-label="Call">📞</a>
 </div>
 
 <script>
-  const PHONE = "17528005093";
+  const PHONE = "19728005093";
   let mapLink = "";
 
   document.getElementById("year").textContent = new Date().getFullYear();
