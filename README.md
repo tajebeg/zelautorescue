@@ -1,0 +1,80 @@
+# Zel Auto Rescue — Website
+
+Website for **Zel Auto Rescue**, a roadside assistance business serving the Dallas–Fort Worth (DFW) area.
+
+**Live site:** https://tajebeg.github.io/zelautorescue/
+
+## What the site has
+
+- Truck photo in the background at the top of the page, with a **ZOWZOW** Texas license plate
+- **ZEL** logo colors: Z in green, E in yellow, L in green
+- Clickable phone number: **(972) 800-5093** (call and text)
+- WhatsApp buttons that open a chat with the business
+- Services: jump start, tire change, car unlock, fuel delivery, winch out, and more
+- Service area: DFW and surrounding cities
+- **Request Service form** with:
+  - **Share My Location** button (adds a Google Maps link to the customer's exact spot)
+  - Automatic confirmation message with a reference number (example: `ZEL-123456`)
+  - Buttons that send the full request to the business by **WhatsApp** or **text**
+- **$20 cancellation fee** notice, which customers must agree to before sending a request
+- Layout that works on phones and computers
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole website (text, styles and form logic) |
+| `images/f150.jpg` | Background truck photo |
+| `README.md` | This file |
+
+## How to make changes
+
+1. Edit `index.html` (for example, to change text, prices or services).
+2. Commit and push to the `main` branch.
+3. The live site updates automatically in about 1 minute. Refresh the page to see it, or press Ctrl+Shift+R.
+
+To change the phone number, search `index.html` for `9728005093` and `(972) 800-5093` and replace every match.
+
+## Next steps to configure
+
+### 1. Test everything on a phone (do first)
+- [ ] Tap **Call** and confirm it rings the business phone
+- [ ] Tap **WhatsApp** and confirm it opens a chat with the business
+- [ ] Fill out the request form, tap **Share My Location**, then **Send via WhatsApp** and **Send via Text**, and confirm the message arrives with the map link
+- [ ] Check that the truck and the license plate look right at the top of the page
+
+### 2. Use a real photo of his truck (recommended)
+The current background is a free stock photo, not his truck.
+- Take a wide photo of his F-150 in good daylight, with the front of the truck on the right side of the picture
+- Replace `images/f150.jpg` with the new photo (keep the same file name)
+- Then remove the "Truck photo: Alexander-93…" credit line at the bottom of `index.html`
+
+> While the stock photo is used, **keep the credit line**: the photo's license (CC BY-SA 4.0) requires it.
+
+### 3. Get a custom domain (optional, about $10–12/year)
+For a short address like `zelautorescue.com`:
+1. Buy the domain from a registrar such as Namecheap, Cloudflare or GoDaddy
+2. In the repo on GitHub: **Settings → Pages → Custom domain**, enter the domain and save
+3. At the registrar, add the DNS records GitHub shows (`A` records for the root domain and a `CNAME` for `www`)
+4. Once it's working, turn on **Enforce HTTPS** in the same Pages settings
+
+### 4. Get form requests by email (optional)
+Right now, requests only reach the business when the customer taps **Send via WhatsApp** or **Send via Text** after filling out the form.
+To also receive every request by email automatically:
+1. Create a free account at https://formspree.io with the business email
+2. Create a form and copy its endpoint (looks like `https://formspree.io/f/xxxxxxx`)
+3. Connect it to the form in `index.html` (ask whoever maintains the site to add it)
+
+### 5. Get found on Google (recommended)
+- Create a free **Google Business Profile** at https://business.google.com
+- Add the business name, phone, service area (DFW), hours, photos and the website link
+- Ask happy customers to leave Google reviews
+
+### 6. Ownership of this repo
+- **Now:** the repo is owned by `tajebeg`. The business owner can be added as a collaborator so he can edit the site; this gives access to **this repo only**.
+- **Later:** transfer the repo to the business owner's own GitHub account (**Settings → General → Transfer ownership**). After transferring, he must turn GitHub Pages back on (**Settings → Pages → Deploy from branch → `main` / root**). The `github.io` address will change to his username, which doesn't matter once a custom domain is connected.
+- Never share GitHub passwords. Each person uses their own account.
+
+## Credits
+
+Background photo: [Alexander-93](https://commons.wikimedia.org/wiki/File:Ford_F-150_(thirteenth_generation)_IMG_0504.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). The license plate was edited.
