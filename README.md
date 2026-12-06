@@ -7,7 +7,7 @@ Website for **Zel Auto Rescue**, a roadside assistance business serving the Dall
 ## What the site has
 
 - Truck photo in the background at the top of the page, with a **ZOWZOW** Texas license plate
-- **ZEL** logo colors: Z in green, E in yellow, L in green
+- **ZEL** logo colors: Z in green, E in yellow, L in red
 - Clickable phone number: **(972) 800-5093** (call and text)
 - WhatsApp buttons that open a chat with the business
 - Services: jump start, tire change, car unlock, fuel delivery, winch out, and more
