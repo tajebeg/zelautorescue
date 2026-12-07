@@ -17,6 +17,7 @@ Website for **Zel Auto Rescue**, a roadside assistance business serving the Dall
   - Automatic confirmation message with a reference number (example: `ZEL-123456`)
   - Buttons that send the full request to the business by **WhatsApp** or **text**
 - **$20 cancellation fee** notice, which customers must agree to before sending a request
+- **Pay Cancellation Fee** button (Square payment link) in the cancellation fee box
 - Layout that works on phones and computers
 
 ## Files
@@ -32,6 +33,12 @@ Website for **Zel Auto Rescue**, a roadside assistance business serving the Dall
 1. Edit `index.html` (for example, to change text, prices or services).
 2. Commit and push to the `main` branch.
 3. The live site updates automatically in about 1 minute. Refresh the page to see it, or press Ctrl+Shift+R.
+
+To change the cancellation fee, open `index.html` and edit these two settings near the top of the `<script>` section:
+- `CANCEL_FEE`: the amount (for example `25`). Every place the fee appears on the site updates.
+- `CANCEL_FEE_PAY_LINK`: the Square payment link. The Square link has a fixed amount, so if you change the fee, make a new link in Square for the new amount and paste it here.
+
+To change the service price, edit `SERVICE_PRICE` (the flat rate shown on the site) and `SERVICE_PAY_LINK` (the Square payment link for that amount) in the same place. The **Pay** button on the confirmation screen stays hidden until `SERVICE_PAY_LINK` has a link.
 
 To change the phone number, search `index.html` for `9728005093` and `(972) 800-5093` and replace every match.
 
