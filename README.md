@@ -16,8 +16,8 @@ Website for **Zel Auto Rescue**, a roadside assistance business serving the Dall
   - **Share My Location** button (adds a Google Maps link to the customer's exact spot)
   - Automatic confirmation message with a reference number (example: `ZEL-123456`)
   - Buttons that send the full request to the business by **WhatsApp** or **text**
-- **$20 cancellation fee** notice, which customers must agree to before sending a request
-- **Pay Cancellation Fee** button (Square payment link) in the cancellation fee box
+- **$60 flat rate** for any service: a **$20 deposit** before dispatch (non-refundable if the customer cancels after dispatch), then **$40** when the job is done
+- **Pay for Your Service** section with Square payment buttons: deposit, remaining balance, and full price (for customers who called without paying a deposit)
 - Layout that works on phones and computers
 
 ## Files
@@ -34,11 +34,10 @@ Website for **Zel Auto Rescue**, a roadside assistance business serving the Dall
 2. Commit and push to the `main` branch.
 3. The live site updates automatically in about 1 minute. Refresh the page to see it, or press Ctrl+Shift+R.
 
-To change the cancellation fee, open `index.html` and edit these two settings near the top of the `<script>` section:
-- `CANCEL_FEE`: the amount (for example `25`). Every place the fee appears on the site updates.
-- `CANCEL_FEE_PAY_LINK`: the Square payment link. The Square link has a fixed amount, so if you change the fee, make a new link in Square for the new amount and paste it here.
-
-To change the service price, edit `SERVICE_PRICE` (the flat rate shown on the site) and `SERVICE_PAY_LINK` (the Square payment link for that amount) in the same place. The **Pay** button on the confirmation screen stays hidden until `SERVICE_PAY_LINK` has a link.
+To change prices, open `index.html` and edit the settings near the top of the `<script>` section:
+- `SERVICE_PRICE`: the flat rate (now `60`)
+- `DEPOSIT`: paid before dispatch (now `20`). The remaining balance is calculated automatically.
+- `DEPOSIT_PAY_LINK`, `BALANCE_PAY_LINK`, `FULL_PAY_LINK`: the Square payment links. Each Square link has a fixed amount, so if you change a price, make a new link in Square for the new amount and paste it here. A Pay button stays hidden while its link is empty (`""`).
 
 To change the phone number, search `index.html` for `9728005093` and `(972) 800-5093` and replace every match.
 

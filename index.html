@@ -210,7 +210,7 @@
 <section id="services">
   <div class="container">
     <h2>Our Services</h2>
-    <p class="sub">Quick help for the most common roadside problems — and many more. <strong>Flat rate: <span class="service-price">$60</span> for any service.</strong></p>
+    <p class="sub">Quick help for the most common roadside problems — and many more. <strong>Flat rate: <span class="service-price">$60</span> for any service</strong> (<span class="deposit">$20</span> deposit before dispatch, <span class="balance">$40</span> when the job is done).</p>
     <div class="services">
       <div class="card"><div class="icon">🔋</div><h3>Jump Start</h3><p>Dead battery? We'll get your engine running again in minutes.</p></div>
       <div class="card"><div class="icon">🛞</div><h3>Tire Change</h3><p>Flat tire swapped with your spare so you can get back on the road.</p></div>
@@ -291,7 +291,7 @@
 
           <label class="checkbox">
             <input type="checkbox" id="agree" required>
-            <span>I understand there is a <strong><span class="cancel-fee">$20</span> cancellation fee</strong> if I cancel after a driver has been dispatched.</span>
+            <span>I understand a <strong><span class="deposit">$20</span> deposit</strong> is required before a driver is dispatched. It counts toward the <span class="service-price">$60</span> price and is <strong>non-refundable if I cancel after dispatch</strong>.</span>
           </label>
 
           <div id="formError" role="alert" style="color:#ff6b6b;font-weight:600;"></div>
@@ -304,14 +304,16 @@
             <h3>✅ Request received!</h3>
             <p id="respText"></p>
             <p>Reference #: <span class="ref" id="respRef"></span></p>
-            <p>Price: <strong><span class="service-price">$60</span> flat rate</strong>, paid when the job is done.</p>
-            <p><strong>Final step:</strong> tap below to send your request to our driver, or call us directly for the fastest response.</p>
-            <p style="color:var(--muted);font-size:.9rem;">Reminder: a <span class="cancel-fee">$20</span> cancellation fee applies if you cancel after dispatch.</p>
+            <p>Price: <strong><span class="service-price">$60</span> flat rate</strong>: <span class="deposit">$20</span> deposit now, <span class="balance">$40</span> when the job is done.</p>
+            <p><strong>Step 1:</strong> pay the <span class="deposit">$20</span> deposit. A driver is dispatched once it's received.</p>
+            <div class="btn-row" style="margin-bottom:14px;">
+              <a class="btn btn-call pay-deposit" target="_blank" rel="noopener" style="display:none;">💳 Pay <span class="deposit">$20</span> Deposit</a>
+            </div>
+            <p><strong>Step 2:</strong> send your request to our driver, or call us directly for the fastest response.</p>
             <div class="btn-row">
               <a id="sendWa" class="btn btn-wa" target="_blank" rel="noopener">💬 Send via WhatsApp</a>
               <a id="sendSms" class="btn btn-outline">✉️ Send via Text</a>
               <a href="tel:+19728005093" class="btn btn-call">📞 Call</a>
-              <a id="payService" class="btn btn-outline" target="_blank" rel="noopener" style="display:none;">💳 Pay <span class="service-price">$60</span></a>
             </div>
           </div>
         </div>
@@ -319,9 +321,8 @@
 
       <div class="side">
         <div class="notice">
-          <h3>⚠️ <span class="cancel-fee">$20</span> Cancellation Fee</h3>
-          <p>Once a driver has been dispatched to your location, cancelling the service will result in a <strong><span class="cancel-fee">$20</span> cancellation charge</strong>. Thank you for understanding!</p>
-          <a id="payFee" class="btn btn-outline" target="_blank" rel="noopener" style="margin-top:14px;display:none;">💳 Pay <span class="cancel-fee">$20</span> Cancellation Fee</a>
+          <h3>⚠️ <span class="deposit">$20</span> Deposit Before Dispatch</h3>
+          <p>A <strong><span class="deposit">$20</span> deposit</strong> is required before a driver is sent. It counts toward your <span class="service-price">$60</span> total, so you pay <span class="balance">$40</span> when the job is done. If you cancel after a driver has been dispatched, the deposit is <strong>non-refundable</strong>. Thank you for understanding!</p>
         </div>
         <div class="card">
           <h3>Need help right now?</h3>
@@ -340,10 +341,36 @@
   </div>
 </section>
 
+<!-- PAY FOR SERVICE -->
+<section id="pay">
+  <div class="container">
+    <h2>Pay for Your Service</h2>
+    <p class="sub">Pay securely by card, Apple Pay or Google Pay.</p>
+    <div class="services">
+      <div class="card">
+        <h3>🚚 Deposit</h3>
+        <p style="margin-bottom:14px;"><span class="deposit">$20</span> before a driver is dispatched. Counts toward your <span class="service-price">$60</span> total.</p>
+        <a class="btn btn-call pay-deposit" target="_blank" rel="noopener" style="display:none;">💳 Pay <span class="deposit">$20</span> Deposit</a>
+      </div>
+      <div class="card">
+        <h3>✅ Job Done: Remaining Balance</h3>
+        <p style="margin-bottom:14px;">Already paid the deposit? Pay the remaining <span class="balance">$40</span>.</p>
+        <a class="btn btn-call pay-balance" target="_blank" rel="noopener" style="display:none;">💳 Pay <span class="balance">$40</span></a>
+      </div>
+      <div class="card">
+        <h3>📞 No Deposit Paid</h3>
+        <p style="margin-bottom:14px;">Called us without paying a deposit? Pay the full <span class="service-price">$60</span>.</p>
+        <a class="btn btn-outline pay-full" target="_blank" rel="noopener" style="display:none;">💳 Pay <span class="service-price">$60</span></a>
+      </div>
+    </div>
+    <p style="margin-top:16px;color:var(--muted);font-size:.9rem;">Payments are processed securely by Square. Questions about a charge? Call <a href="tel:+19728005093">(972) 800-5093</a>.</p>
+  </div>
+</section>
+
 <footer>
   <p><strong><span class="zel"><b class="zg">Z</b><b class="zy">E</b><b class="zr">L</b></span> Auto Rescue</strong> · Roadside Assistance · Dallas–Fort Worth, TX</p>
-  <p>📞 <a href="tel:+19728005093">(972) 800-5093</a> · 💬 <a href="https://wa.me/19728005093" target="_blank" rel="noopener">WhatsApp</a></p>
-  <p style="margin-top:8px;"><span class="cancel-fee">$20</span> cancellation fee applies after dispatch. © <span id="year"></span> Zel Auto Rescue</p>
+  <p>📞 <a href="tel:+19728005093">(972) 800-5093</a> · 💬 <a href="https://wa.me/19728005093" target="_blank" rel="noopener">WhatsApp</a> · 💳 <a href="#pay">Pay for Service</a></p>
+  <p style="margin-top:8px;"><span class="deposit">$20</span> deposit required before dispatch, non-refundable after dispatch. © <span id="year"></span> Zel Auto Rescue</p>
 </footer>
 
 <div class="float">
@@ -354,34 +381,30 @@
 <script>
   const PHONE = "19728005093";
 
-  // ===== CANCELLATION FEE: change this one number to update it everywhere on the site =====
-  const CANCEL_FEE = 20;
-  const FEE_TEXT = "$" + CANCEL_FEE;
-  document.querySelectorAll(".cancel-fee").forEach((el) => (el.textContent = FEE_TEXT));
+  // ===== PRICES: change these numbers to update them everywhere on the site =====
+  const SERVICE_PRICE = 60;   // flat rate for any service
+  const DEPOSIT = 20;         // paid before dispatch; counts toward SERVICE_PRICE; kept if they cancel after dispatch
+  const BALANCE = SERVICE_PRICE - DEPOSIT;  // paid when the job is done (calculated automatically)
+  const DEPOSIT_TEXT = "$" + DEPOSIT;
+  const fill = (cls, text) => document.querySelectorAll(cls).forEach((el) => (el.textContent = text));
+  fill(".service-price", "$" + SERVICE_PRICE);
+  fill(".deposit", DEPOSIT_TEXT);
+  fill(".balance", "$" + BALANCE);
 
-  // ===== SERVICE PRICE: flat rate shown on the site =====
-  const SERVICE_PRICE = 60;
-  document.querySelectorAll(".service-price").forEach((el) => (el.textContent = "$" + SERVICE_PRICE));
+  // ===== SQUARE PAYMENT LINKS =====
+  // Each Square link has a fixed amount. If you change a price above, make a new Square link
+  // for the new amount and paste it here. Leave a link empty ("") to hide its Pay button.
+  const DEPOSIT_PAY_LINK = "https://square.link/u/pOL01fE4";  // DEPOSIT amount
+  const BALANCE_PAY_LINK = "";                                // BALANCE amount
+  const FULL_PAY_LINK    = "https://square.link/u/5sZuEnIg";  // SERVICE_PRICE amount
+  const setLink = (cls, url) => {
+    if (!url) return;
+    document.querySelectorAll(cls).forEach((b) => { b.href = url; b.style.display = "inline-flex"; });
+  };
+  setLink(".pay-deposit", DEPOSIT_PAY_LINK);
+  setLink(".pay-balance", BALANCE_PAY_LINK);
+  setLink(".pay-full", FULL_PAY_LINK);
 
-  // ===== SERVICE PAYMENT LINK (Square) =====
-  // Paste the Square payment link for the SERVICE_PRICE amount here. Leave it empty ("") to hide the Pay button.
-  // If you change SERVICE_PRICE, make a new Square link for the new amount and paste it here too.
-  const SERVICE_PAY_LINK = "https://square.link/u/5sZuEnIg";
-  if (SERVICE_PAY_LINK) {
-    const payBtn = document.getElementById("payService");
-    payBtn.href = SERVICE_PAY_LINK;
-    payBtn.style.display = "inline-flex";
-  }
-
-  // ===== CANCELLATION FEE PAYMENT LINK (Square) =====
-  // If you change CANCEL_FEE above, also make a new Square payment link for the new amount and paste it here.
-  // Leave it empty ("") to hide the Pay button.
-  const CANCEL_FEE_PAY_LINK = "https://square.link/u/pOL01fE4";
-  if (CANCEL_FEE_PAY_LINK) {
-    const payBtn = document.getElementById("payFee");
-    payBtn.href = CANCEL_FEE_PAY_LINK;
-    payBtn.style.display = "inline-flex";
-  }
   let mapLink = "";
 
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -422,7 +445,7 @@
       return;
     }
     if (!document.getElementById("agree").checked) {
-      document.getElementById("formError").textContent = `Please acknowledge the ${FEE_TEXT} cancellation fee to continue.`;
+      document.getElementById("formError").textContent = `Please acknowledge the ${DEPOSIT_TEXT} deposit to continue.`;
       return;
     }
 
@@ -435,7 +458,8 @@ Service: ${v("service")}
 Vehicle: ${v("vehicle") || "-"}
 Location: ${v("location")}${mapLink ? "\nMap: " + mapLink : ""}
 Details: ${v("message") || "-"}
-✔ Customer agreed to ${FEE_TEXT} cancellation fee.`;
+✔ Customer agreed to ${DEPOSIT_TEXT} deposit (non-refundable after dispatch).
+⚠ Check Square for the deposit before dispatching.`;
 
     const encoded = encodeURIComponent(msg);
     document.getElementById("sendWa").href = `https://wa.me/${PHONE}?text=${encoded}`;
