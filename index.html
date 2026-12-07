@@ -301,20 +301,29 @@
         <!-- Automated response -->
         <div id="response">
           <div class="response-box">
-            <h3>✅ Request received!</h3>
+            <h3>⏳ Almost done!</h3>
             <p id="respText"></p>
             <p>Reference #: <span class="ref" id="respRef"></span></p>
             <p>Price: <strong><span class="service-price">$60</span> flat rate</strong>: <span class="deposit">$20</span> deposit now, <span class="balance">$40</span> when the job is done.</p>
-            <p><strong>Step 1:</strong> pay the <span class="deposit">$20</span> deposit. A driver is dispatched once it's received.</p>
-            <div class="btn-row" style="margin-bottom:14px;">
-              <a class="btn btn-call pay-deposit" target="_blank" rel="noopener" style="display:none;">💳 Pay <span class="deposit">$20</span> Deposit</a>
+
+            <div id="step1">
+              <p><strong>Step 1 of 2:</strong> pay the <span class="deposit">$20</span> deposit. Your request can be sent after it's paid.</p>
+              <div class="btn-row" style="margin-bottom:14px;">
+                <a id="payDepositBtn" class="btn btn-call pay-deposit" target="_blank" rel="noopener" style="display:none;">💳 Pay <span class="deposit">$20</span> Deposit</a>
+                <button type="button" id="paidBtn" class="btn btn-outline" style="display:none;">✅ I've paid, continue</button>
+              </div>
+              <p style="color:var(--muted);font-size:.9rem;">Trouble paying? Call us at <a href="tel:+19728005093">(972) 800-5093</a>.</p>
             </div>
-            <p><strong>Step 2:</strong> send your request to our driver, or call us directly for the fastest response.</p>
-            <div class="btn-row">
-              <a id="sendWa" class="btn btn-wa" target="_blank" rel="noopener">💬 Send via WhatsApp</a>
-              <a id="sendSms" class="btn btn-outline">✉️ Send via Text</a>
-              <a href="tel:+19728005093" class="btn btn-call">📞 Call</a>
+
+            <div id="step2" style="display:none;">
+              <p><strong>Step 2 of 2:</strong> send your request to our driver. A driver is dispatched once your deposit is confirmed.</p>
+              <div class="btn-row">
+                <a id="sendWa" class="btn btn-wa" target="_blank" rel="noopener">💬 Send via WhatsApp</a>
+                <a id="sendSms" class="btn btn-outline">✉️ Send via Text</a>
+                <a href="tel:+19728005093" class="btn btn-call">📞 Call</a>
+              </div>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -461,21 +470,50 @@ Details: ${v("message") || "-"}
 ✔ Customer agreed to ${DEPOSIT_TEXT} deposit (non-refundable after dispatch).
 ⚠ Check Square for the deposit before dispatching.`;
 
-    const encoded = encodeURIComponent(msg);
+    const req = {
+      msg,
+      ref,
+      text:
+        `Thanks, ${v("name")}! Here's your request for ${v("service")}. ` +
+        `Once it's sent, a Zel Auto Rescue driver will contact you at ${v("phone")} with an estimated arrival time. ` +
+        `Please stay in a safe place with your hazard lights on.`,
+    };
+    // Saved so the request survives the trip to Square's checkout page and back.
+    try { localStorage.setItem("zelRequest", JSON.stringify(req)); } catch (err) {}
+    showResponse(req, false);
+  });
+
+  function showResponse(req, paid) {
+    const encoded = encodeURIComponent(req.msg);
     document.getElementById("sendWa").href = `https://wa.me/${PHONE}?text=${encoded}`;
     document.getElementById("sendSms").href = `sms:+${PHONE}?&body=${encoded}`;
+    document.getElementById("respText").textContent = req.text;
+    document.getElementById("respRef").textContent = req.ref;
 
-    document.getElementById("respText").textContent =
-      `Thanks, ${v("name")}! We've received your request for ${v("service")}. ` +
-      `A Zel Auto Rescue driver will contact you at ${v("phone")} shortly with an estimated arrival time. ` +
-      `Please stay in a safe place with your hazard lights on.`;
-    document.getElementById("respRef").textContent = ref;
-
-    f.style.display = "none";
+    document.getElementById("requestForm").style.display = "none";
     const r = document.getElementById("response");
     r.classList.add("show");
+    if (paid || !DEPOSIT_PAY_LINK) unlockSend();
     r.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function unlockSend() {
+    document.getElementById("step1").style.display = "none";
+    document.getElementById("step2").style.display = "block";
+  }
+
+  // After tapping Pay, offer the "I've paid" button (Square opens in a new tab).
+  document.getElementById("payDepositBtn").addEventListener("click", () => {
+    setTimeout(() => (document.getElementById("paidBtn").style.display = "inline-flex"), 1500);
   });
+  document.getElementById("paidBtn").addEventListener("click", unlockSend);
+
+  // Coming back from Square's "redirect after payment" (link ends in ?deposit=paid): go straight to Step 2.
+  if (new URLSearchParams(location.search).get("deposit") === "paid") {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem("zelRequest")); } catch (err) {}
+    if (saved && saved.msg) showResponse(saved, true);
+  }
 </script>
 </body>
 </html>
