@@ -2,7 +2,7 @@
 
 Website for **Zel Auto Rescue**, a roadside assistance business serving the Dallas–Fort Worth (DFW) area.
 
-**Live site:** https://tajebeg.github.io/zelautorescue/
+**Live site:** https://zelautorescue.com
 
 ## What the site has
 
@@ -18,6 +18,8 @@ Website for **Zel Auto Rescue**, a roadside assistance business serving the Dall
   - Buttons that send the full request to the business by **WhatsApp** or **text**
 - **$60 flat rate** for any service: a **$20 deposit** before dispatch (non-refundable if the customer cancels after dispatch), then **$40** when the job is done
 - **Pay for Your Service** section with Square payment buttons: deposit, remaining balance, and full price (for customers who called without paying a deposit)
+- **Privacy Policy** page (`privacy.html`), linked in the footer and under the form
+- **Google Ads tracking** for Call taps, WhatsApp taps and sent requests, with a cookie notice (turned off until a Google Ads ID is added)
 - Layout that works on phones and computers
 
 ## Files
@@ -25,6 +27,8 @@ Website for **Zel Auto Rescue**, a roadside assistance business serving the Dall
 | File | What it is |
 |---|---|
 | `index.html` | The whole website (text, styles and form logic) |
+| `privacy.html` | Privacy Policy page |
+| `CNAME` | Tells GitHub Pages to serve the site at zelautorescue.com (don't delete it) |
 | `images/f150.jpg` | Background truck photo |
 | `README.md` | This file |
 
@@ -39,7 +43,7 @@ To change prices, open `index.html` and edit the settings near the top of the `<
 - `DEPOSIT`: paid before dispatch (now `20`). The remaining balance is calculated automatically.
 - `DEPOSIT_PAY_LINK`, `BALANCE_PAY_LINK`, `FULL_PAY_LINK`: the Square payment links. Each Square link has a fixed amount, so if you change a price, make a new link in Square for the new amount and paste it here. A Pay button stays hidden while its link is empty (`""`).
 
-To change the phone number, search `index.html` for `9728005093` and `(972) 800-5093` and replace every match.
+To change the phone number, search `index.html` **and** `privacy.html` for `9728005093` and `(972) 800-5093` and replace every match.
 
 ## Next steps to configure
 
@@ -56,12 +60,11 @@ The current background is a free stock photo, not his truck.
 
 > The current stock photo's license (CC BY-SA 4.0) asks for a photographer credit on the site. That credit was removed from the page, so replacing the photo with his own is the cleanest fix.
 
-### 3. Get a custom domain (optional, about $10–12/year)
-For a short address like `zelautorescue.com`:
-1. Buy the domain from a registrar such as Namecheap, Cloudflare or GoDaddy
-2. In the repo on GitHub: **Settings → Pages → Custom domain**, enter the domain and save
-3. At the registrar, add the DNS records GitHub shows (`A` records for the root domain and a `CNAME` for `www`)
-4. Once it's working, turn on **Enforce HTTPS** in the same Pages settings
+### 3. Custom domain ✅ (done)
+The site is live at **zelautorescue.com** with **Enforce HTTPS** on. To keep it safe:
+- Verify the domain on GitHub: profile **Settings → Pages → Add a domain**, then add the TXT record GitHub shows at the registrar. This stops anyone else from claiming the domain on GitHub.
+- The `www` DNS record should be a `CNAME` pointing to `tajebeg.github.io` (or to the GitHub account that owns the repo).
+- Keep the `CNAME` file in the repo.
 
 ### 4. Get form requests by email (optional)
 Right now, requests only reach the business when the customer taps **Send via WhatsApp** or **Send via Text** after filling out the form.
@@ -70,15 +73,23 @@ To also receive every request by email automatically:
 2. Create a form and copy its endpoint (looks like `https://formspree.io/f/xxxxxxx`)
 3. Connect it to the form in `index.html` (ask whoever maintains the site to add it)
 
-### 5. Get found on Google (recommended)
+### 5. Turn on Google Ads tracking (when ads start)
+1. In Google Ads, go to **Goals → Conversions → New conversion action → Website** and create up to three actions: **Call tap**, **WhatsApp tap** and **Request form sent**. Choose to set them up manually with the Google tag.
+2. Google shows a code snippet for each one. Copy the ID (`AW-123456789`) and each conversion label (the part after the `/` in `send_to`).
+3. In `index.html`, find **GOOGLE ADS TRACKING** in the `<script>` section and paste them into `GOOGLE_ADS_ID`, `CONVERSION_CALL`, `CONVERSION_WHATSAPP` and `CONVERSION_REQUEST`.
+4. Commit and push. The cookie notice starts showing automatically. Visitors who tap **Decline** are not tracked.
+5. Optional: in Google Ads, also set up **calls from ads** to count calls made straight from the ad.
+
+### 6. Get found on Google (recommended)
 - Create a free **Google Business Profile** at https://business.google.com
 - Add the business name, phone, service area (DFW), hours, photos and the website link
 - Ask happy customers to leave Google reviews
 
-### 6. Ownership of this repo
+### 7. Ownership of this repo
 - **Now:** the repo is owned by `tajebeg`. The business owner can be added as a collaborator so he can edit the site; this gives access to **this repo only**.
 - **Later:** transfer the repo to the business owner's own GitHub account (**Settings → General → Transfer ownership**). After transferring, he must turn GitHub Pages back on (**Settings → Pages → Deploy from branch → `main` / root**). The `github.io` address will change to his username, which doesn't matter once a custom domain is connected.
 - Never share GitHub passwords. Each person uses their own account.
+- The repo is public, which GitHub Pages needs on a free account. Never commit passwords, Square access tokens, API keys or customer information to it.
 
 ## Credits
 

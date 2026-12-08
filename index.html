@@ -163,6 +163,26 @@
   }
   .float .f-call { background: var(--orange); }
   .float .f-wa { background: var(--green); }
+  body.has-cookie-bar .float { bottom: 110px; }
+
+  /* Cookie notice (only shown when Google Ads tracking is turned on) */
+  .cookie-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    background: var(--dark-2); border-top: 1px solid #2a3038; box-shadow: 0 -6px 18px rgba(0,0,0,.4);
+    padding: 14px 20px; display: none;
+  }
+  .cookie-bar.show { display: block; }
+  .cookie-inner {
+    max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    justify-content: space-between; font-size: .92rem; color: var(--muted);
+  }
+  .cookie-inner a { color: var(--orange); }
+  .cookie-btns { display: flex; gap: 10px; }
+  .cookie-btns button {
+    border: 0; border-radius: 999px; padding: 8px 18px; font-weight: 700; cursor: pointer; font-size: .9rem;
+  }
+  .cookie-ok { background: var(--orange); color: #fff; }
+  .cookie-no { background: transparent; color: var(--text); border: 1px solid #4a525c !important; }
 
   @media (max-width: 800px) {
     .form-wrap { grid-template-columns: 1fr; }
@@ -294,6 +314,8 @@
             <span>I understand a <strong><span class="deposit">$20</span> deposit</strong> is required before a driver is dispatched. It counts toward the <span class="service-price">$60</span> price and is <strong>non-refundable if I cancel after dispatch</strong>.</span>
           </label>
 
+          <p style="color:var(--muted);font-size:.85rem;">Your details are only sent to us when you tap Send in the next step. See our <a href="privacy.html" style="color:var(--orange);">Privacy Policy</a>.</p>
+
           <div id="formError" role="alert" style="color:#ff6b6b;font-weight:600;"></div>
           <button type="submit" class="btn btn-call" style="justify-content:center;">🚨 Send Request</button>
         </form>
@@ -379,8 +401,18 @@
 <footer>
   <p><strong><span class="zel"><b class="zg">Z</b><b class="zy">E</b><b class="zr">L</b></span> Auto Rescue</strong> · Roadside Assistance · Dallas–Fort Worth, TX</p>
   <p>📞 <a href="tel:+19728005093">(972) 800-5093</a> · 💬 <a href="https://wa.me/19728005093" target="_blank" rel="noopener">WhatsApp</a> · 💳 <a href="#pay">Pay for Service</a></p>
-  <p style="margin-top:8px;"><span class="deposit">$20</span> deposit required before dispatch, non-refundable after dispatch. © <span id="year"></span> Zel Auto Rescue</p>
+  <p style="margin-top:8px;"><span class="deposit">$20</span> deposit required before dispatch, non-refundable after dispatch. © <span id="year"></span> Zel Auto Rescue · <a href="privacy.html">Privacy Policy</a></p>
 </footer>
+
+<div class="cookie-bar" id="cookieBar" role="region" aria-label="Cookie notice">
+  <div class="cookie-inner">
+    <span>We use cookies from Google to see how well our ads work. <a href="privacy.html#cookies">Learn more</a></span>
+    <div class="cookie-btns">
+      <button type="button" class="cookie-no" id="cookieNo">Decline</button>
+      <button type="button" class="cookie-ok" id="cookieOk">OK</button>
+    </div>
+  </div>
+</div>
 
 <div class="float">
   <a href="https://wa.me/19728005093" target="_blank" rel="noopener" class="f-wa" aria-label="WhatsApp">💬</a>
@@ -413,6 +445,60 @@
   setLink(".pay-deposit", DEPOSIT_PAY_LINK);
   setLink(".pay-balance", BALANCE_PAY_LINK);
   setLink(".pay-full", FULL_PAY_LINK);
+
+  // ===== GOOGLE ADS TRACKING =====
+  // Off while GOOGLE_ADS_ID is empty. To turn on: paste your Google Ads ID (looks like "AW-123456789")
+  // and the conversion label for each action from Google Ads > Goals > Conversions (looks like "AbC-D_efG-h12_34-567").
+  // A label left empty just isn't tracked. The cookie notice only appears once tracking is on.
+  const GOOGLE_ADS_ID          = "";
+  const CONVERSION_CALL        = "";  // someone taps a Call button
+  const CONVERSION_WHATSAPP    = "";  // someone taps a WhatsApp button
+  const CONVERSION_REQUEST     = "";  // someone fills out the Request Service form
+
+  const COOKIE_KEY = "zelCookieChoice";  // "ok" or "no", remembered on the visitor's device
+  let adsOn = false;
+  function startAds() {
+    if (adsOn || !GOOGLE_ADS_ID) return;
+    adsOn = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", GOOGLE_ADS_ID);
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GOOGLE_ADS_ID);
+    document.head.appendChild(s);
+  }
+  function trackConversion(label) {
+    if (adsOn && label) gtag("event", "conversion", { send_to: GOOGLE_ADS_ID + "/" + label });
+  }
+  if (GOOGLE_ADS_ID) {
+    let choice = null;
+    try { choice = localStorage.getItem(COOKIE_KEY); } catch (err) {}
+    if (choice !== "no") startAds();  // US opt-out: tracking runs unless the visitor declines
+    if (!choice) {
+      document.getElementById("cookieBar").classList.add("show");
+      document.body.classList.add("has-cookie-bar");
+    }
+    const closeBar = (value) => {
+      try { localStorage.setItem(COOKIE_KEY, value); } catch (err) {}
+      document.getElementById("cookieBar").classList.remove("show");
+      document.body.classList.remove("has-cookie-bar");
+    };
+    document.getElementById("cookieOk").addEventListener("click", () => closeBar("ok"));
+    document.getElementById("cookieNo").addEventListener("click", () => {
+      closeBar("no");
+      if (adsOn) location.reload();  // reload so Google's script is no longer running
+    });
+  }
+  // Count taps on any Call or WhatsApp button on the page.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (href.startsWith("tel:")) trackConversion(CONVERSION_CALL);
+    else if (href.includes("wa.me/")) trackConversion(CONVERSION_WHATSAPP);
+  });
 
   let mapLink = "";
 
@@ -479,9 +565,18 @@ Details: ${v("message") || "-"}
         `Please stay in a safe place with your hazard lights on.`,
     };
     // Saved so the request survives the trip to Square's checkout page and back.
-    try { localStorage.setItem("zelRequest", JSON.stringify(req)); } catch (err) {}
+    // Deleted once the request is sent, and ignored after 24 hours.
+    req.savedAt = Date.now();
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(req)); } catch (err) {}
+    trackConversion(CONVERSION_REQUEST);
     showResponse(req, false);
   });
+
+  const SAVED_KEY = "zelRequest";
+  const forgetRequest = () => { try { localStorage.removeItem(SAVED_KEY); } catch (err) {} };
+  // Once the customer sends the request (WhatsApp or text), their details no longer need to stay on the device.
+  document.getElementById("sendWa").addEventListener("click", forgetRequest);
+  document.getElementById("sendSms").addEventListener("click", forgetRequest);
 
   function showResponse(req, paid) {
     const encoded = encodeURIComponent(req.msg);
@@ -509,10 +604,12 @@ Details: ${v("message") || "-"}
   document.getElementById("paidBtn").addEventListener("click", unlockSend);
 
   // Coming back from Square's "redirect after payment" (link ends in ?deposit=paid): go straight to Step 2.
-  if (new URLSearchParams(location.search).get("deposit") === "paid") {
+  {
     let saved = null;
-    try { saved = JSON.parse(localStorage.getItem("zelRequest")); } catch (err) {}
-    if (saved && saved.msg) showResponse(saved, true);
+    try { saved = JSON.parse(localStorage.getItem(SAVED_KEY)); } catch (err) {}
+    const fresh = saved && saved.msg && saved.savedAt && Date.now() - saved.savedAt < 24 * 60 * 60 * 1000;
+    if (saved && !fresh) forgetRequest();  // old request left on the device: delete it
+    else if (fresh && new URLSearchParams(location.search).get("deposit") === "paid") showResponse(saved, true);
   }
 </script>
 </body>
