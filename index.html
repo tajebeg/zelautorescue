@@ -230,7 +230,7 @@
 <section id="services">
   <div class="container">
     <h2>Our Services</h2>
-    <p class="sub">Quick help for the most common roadside problems — and many more. <strong>Flat rate: <span class="service-price">$60</span> for any service</strong> (<span class="deposit">$20</span> deposit before dispatch, <span class="balance">$40</span> when the job is done).</p>
+    <p class="sub">Quick help for the most common roadside problems — and many more. <strong>Flat rate: <span class="service-price">$60</span> for any service</strong> (<span class="deposit">$20</span> deposit once we approve your request, <span class="balance">$40</span> when the job is done).</p>
     <div class="services">
       <div class="card"><div class="icon">🔋</div><h3>Jump Start</h3><p>Dead battery? We'll get your engine running again in minutes.</p></div>
       <div class="card"><div class="icon">🛞</div><h3>Tire Change</h3><p>Flat tire swapped with your spare so you can get back on the road.</p></div>
@@ -311,7 +311,7 @@
 
           <label class="checkbox">
             <input type="checkbox" id="agree" required>
-            <span>I understand a <strong><span class="deposit">$20</span> deposit</strong> is required before a driver is dispatched. It counts toward the <span class="service-price">$60</span> price and is <strong>non-refundable if I cancel after dispatch</strong>.</span>
+            <span>I understand that once Zel Auto Rescue approves my request, a <strong><span class="deposit">$20</span> deposit</strong> is required before a driver is dispatched. It counts toward the <span class="service-price">$60</span> price and is <strong>non-refundable if I cancel after dispatch</strong>.</span>
           </label>
 
           <p style="color:var(--muted);font-size:.85rem;">Your details are only sent to us when you tap Send in the next step. See our <a href="privacy.html" style="color:var(--orange);">Privacy Policy</a>.</p>
@@ -323,28 +323,17 @@
         <!-- Automated response -->
         <div id="response">
           <div class="response-box">
-            <h3>⏳ Almost done!</h3>
+            <h3>⏳ One more tap: send it to us</h3>
             <p id="respText"></p>
             <p>Reference #: <span class="ref" id="respRef"></span></p>
-            <p>Price: <strong><span class="service-price">$60</span> flat rate</strong>: <span class="deposit">$20</span> deposit now, <span class="balance">$40</span> when the job is done.</p>
-
-            <div id="step1">
-              <p><strong>Step 1 of 2:</strong> pay the <span class="deposit">$20</span> deposit. Your request can be sent after it's paid.</p>
-              <div class="btn-row" style="margin-bottom:14px;">
-                <a id="payDepositBtn" class="btn btn-call pay-deposit" target="_blank" rel="noopener" style="display:none;">💳 Pay <span class="deposit">$20</span> Deposit</a>
-                <button type="button" id="paidBtn" class="btn btn-outline" style="display:none;">✅ I've paid, continue</button>
-              </div>
-              <p style="color:var(--muted);font-size:.9rem;">Trouble paying? Call us at <a href="tel:+19728005093">(972) 800-5093</a>.</p>
+            <p><strong>Your request isn't sent until you tap Send below and then press send in WhatsApp or your texting app.</strong></p>
+            <div class="btn-row" style="margin-bottom:14px;">
+              <a id="sendWa" class="btn btn-wa" target="_blank" rel="noopener">💬 Send via WhatsApp</a>
+              <a id="sendSms" class="btn btn-outline">✉️ Send via Text</a>
+              <a href="tel:+19728005093" class="btn btn-call">📞 Call</a>
             </div>
-
-            <div id="step2" style="display:none;">
-              <p><strong>Step 2 of 2:</strong> send your request to our driver. A driver is dispatched once your deposit is confirmed.</p>
-              <div class="btn-row">
-                <a id="sendWa" class="btn btn-wa" target="_blank" rel="noopener">💬 Send via WhatsApp</a>
-                <a id="sendSms" class="btn btn-outline">✉️ Send via Text</a>
-                <a href="tel:+19728005093" class="btn btn-call">📞 Call</a>
-              </div>
-            </div>
+            <p><strong>What happens next:</strong> we review your request and reply to approve it. Once approved, we send you a link to pay the <span class="deposit">$20</span> deposit, and a driver is dispatched once it's paid. Please don't pay anything until we've approved your request.</p>
+            <p>Price: <strong><span class="service-price">$60</span> flat rate</strong>: <span class="deposit">$20</span> deposit after approval, <span class="balance">$40</span> when the job is done.</p>
           </div>
           </div>
         </div>
@@ -353,7 +342,7 @@
       <div class="side">
         <div class="notice">
           <h3>⚠️ <span class="deposit">$20</span> Deposit Before Dispatch</h3>
-          <p>A <strong><span class="deposit">$20</span> deposit</strong> is required before a driver is sent. It counts toward your <span class="service-price">$60</span> total, so you pay <span class="balance">$40</span> when the job is done. If you cancel after a driver has been dispatched, the deposit is <strong>non-refundable</strong>. Thank you for understanding!</p>
+          <p>Once we approve your request, a <strong><span class="deposit">$20</span> deposit</strong> is required before a driver is sent. It counts toward your <span class="service-price">$60</span> total, so you pay <span class="balance">$40</span> when the job is done. If you cancel after a driver has been dispatched, the deposit is <strong>non-refundable</strong>. Thank you for understanding!</p>
         </div>
         <div class="card">
           <h3>Need help right now?</h3>
@@ -380,8 +369,7 @@
     <div class="services">
       <div class="card">
         <h3>🚚 Deposit</h3>
-        <p style="margin-bottom:14px;"><span class="deposit">$20</span> before a driver is dispatched. Counts toward your <span class="service-price">$60</span> total.</p>
-        <a class="btn btn-call pay-deposit" target="_blank" rel="noopener" style="display:none;">💳 Pay <span class="deposit">$20</span> Deposit</a>
+        <p style="margin-bottom:14px;"><span class="deposit">$20</span> before a driver is dispatched. Counts toward your <span class="service-price">$60</span> total. <a href="#request" style="color:var(--orange);">Send a request</a> first: once we approve it, we send you the deposit payment link.</p>
       </div>
       <div class="card">
         <h3>✅ Job Done: Remaining Balance</h3>
@@ -435,6 +423,7 @@
   // ===== SQUARE PAYMENT LINKS =====
   // Each Square link has a fixed amount. If you change a price above, make a new Square link
   // for the new amount and paste it here. Leave a link empty ("") to hide its Pay button.
+  // The deposit link is never shown on the site: you send it to the customer after approving their request.
   const DEPOSIT_PAY_LINK = "https://square.link/u/pOL01fE4";  // DEPOSIT amount
   const BALANCE_PAY_LINK = "";                                // BALANCE amount
   const FULL_PAY_LINK    = "https://square.link/u/5sZuEnIg";  // SERVICE_PRICE amount
@@ -442,9 +431,23 @@
     if (!url) return;
     document.querySelectorAll(cls).forEach((b) => { b.href = url; b.style.display = "inline-flex"; });
   };
-  setLink(".pay-deposit", DEPOSIT_PAY_LINK);
   setLink(".pay-balance", BALANCE_PAY_LINK);
   setLink(".pay-full", FULL_PAY_LINK);
+
+  // ===== REQUEST LOG (Google Sheet) =====
+  // Every request is saved as a row in your Google Sheet, even if the customer never pays or never sends it.
+  // Off while empty. Setup steps are at the top of request-log/Code.gs; paste the Web app URL (ends in /exec) here.
+  const REQUEST_LOG_URL = "";
+  function logRequest(data) {
+    if (!REQUEST_LOG_URL) return;
+    try {
+      fetch(REQUEST_LOG_URL, {
+        method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data),
+      }).catch(() => {});
+    } catch (err) {}
+  }
 
   // ===== GOOGLE ADS TRACKING =====
   // Off while GOOGLE_ADS_ID is empty. To turn on: paste your Google Ads ID (looks like "AW-123456789")
@@ -554,6 +557,7 @@ Vehicle: ${v("vehicle") || "-"}
 Location: ${v("location")}${mapLink ? "\nMap: " + mapLink : ""}
 Details: ${v("message") || "-"}
 ✔ Customer agreed to ${DEPOSIT_TEXT} deposit (non-refundable after dispatch).
+⏳ Waiting for approval: reply to approve and send the deposit link.
 ⚠ Check Square for the deposit before dispatching.`;
 
     const req = {
@@ -561,24 +565,26 @@ Details: ${v("message") || "-"}
       ref,
       text:
         `Thanks, ${v("name")}! Here's your request for ${v("service")}. ` +
-        `Once it's sent, a Zel Auto Rescue driver will contact you at ${v("phone")} with an estimated arrival time. ` +
+        `Once you send it, we'll reply to ${v("phone")} to approve it and send you the deposit link. ` +
         `Please stay in a safe place with your hazard lights on.`,
     };
-    // Saved so the request survives the trip to Square's checkout page and back.
-    // Deleted once the request is sent, and ignored after 24 hours.
-    req.savedAt = Date.now();
-    try { localStorage.setItem(SAVED_KEY, JSON.stringify(req)); } catch (err) {}
     trackConversion(CONVERSION_REQUEST);
-    showResponse(req, false);
+    logRequest({
+      event: "request", ref, name: v("name"), phone: v("phone"), service: v("service"),
+      vehicle: v("vehicle"), location: v("location"), map: mapLink, details: v("message"),
+    });
+    showResponse(req);
   });
 
-  const SAVED_KEY = "zelRequest";
-  const forgetRequest = () => { try { localStorage.removeItem(SAVED_KEY); } catch (err) {} };
-  // Once the customer sends the request (WhatsApp or text), their details no longer need to stay on the device.
-  document.getElementById("sendWa").addEventListener("click", forgetRequest);
-  document.getElementById("sendSms").addEventListener("click", forgetRequest);
+  // Older versions of the site kept a copy of the request on the device during payment: remove it.
+  try { localStorage.removeItem("zelRequest"); } catch (err) {}
 
-  function showResponse(req, paid) {
+  const sentVia = (via) => () =>
+    logRequest({ event: "sent", ref: document.getElementById("respRef").textContent, via });
+  document.getElementById("sendWa").addEventListener("click", sentVia("WhatsApp"));
+  document.getElementById("sendSms").addEventListener("click", sentVia("Text"));
+
+  function showResponse(req) {
     const encoded = encodeURIComponent(req.msg);
     document.getElementById("sendWa").href = `https://wa.me/${PHONE}?text=${encoded}`;
     document.getElementById("sendSms").href = `sms:+${PHONE}?&body=${encoded}`;
@@ -588,28 +594,7 @@ Details: ${v("message") || "-"}
     document.getElementById("requestForm").style.display = "none";
     const r = document.getElementById("response");
     r.classList.add("show");
-    if (paid || !DEPOSIT_PAY_LINK) unlockSend();
     r.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-
-  function unlockSend() {
-    document.getElementById("step1").style.display = "none";
-    document.getElementById("step2").style.display = "block";
-  }
-
-  // After tapping Pay, offer the "I've paid" button (Square opens in a new tab).
-  document.getElementById("payDepositBtn").addEventListener("click", () => {
-    setTimeout(() => (document.getElementById("paidBtn").style.display = "inline-flex"), 1500);
-  });
-  document.getElementById("paidBtn").addEventListener("click", unlockSend);
-
-  // Coming back from Square's "redirect after payment" (link ends in ?deposit=paid): go straight to Step 2.
-  {
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(SAVED_KEY)); } catch (err) {}
-    const fresh = saved && saved.msg && saved.savedAt && Date.now() - saved.savedAt < 24 * 60 * 60 * 1000;
-    if (saved && !fresh) forgetRequest();  // old request left on the device: delete it
-    else if (fresh && new URLSearchParams(location.search).get("deposit") === "paid") showResponse(saved, true);
   }
 </script>
 </body>
