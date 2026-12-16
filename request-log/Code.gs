@@ -16,7 +16,7 @@
  *   event "request"  -> a new row
  *   event "sent"     -> customer tapped Send via WhatsApp/Text (fills "Send tapped")
  * Fill in "Status" yourself (e.g. Approved, Paid, Dispatched, Done, Declined).
- * Always check Square for the deposit before dispatching.
+ * Always check Square for the reservation payment before dispatching.
  */
 
 const HEADERS = ["Received", "Ref", "Name", "Phone", "Service", "Vehicle", "Location", "Map",
