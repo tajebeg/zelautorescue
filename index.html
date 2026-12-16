@@ -436,7 +436,7 @@
   // ===== REQUEST LOG (Google Sheet) =====
   // Every request is saved as a row in your Google Sheet, even if the customer never pays or never sends it.
   // Off while empty. Setup steps are at the top of request-log/Code.gs; paste the Web app URL (ends in /exec) here.
-  const REQUEST_LOG_URL = "";
+  const REQUEST_LOG_URL = "https://script.google.com/macros/s/AKfycbzMbadWWpPs65YQJhMYVqBHCeCOOnIK8TV9r8leFk1YjCGgH3vQs_ix0_8ax7QBgLmG/exec";
   function logRequest(data) {
     if (!REQUEST_LOG_URL) return;
     try {
@@ -501,6 +501,13 @@
     if (href.startsWith("tel:")) trackConversion(CONVERSION_CALL);
     else if (href.includes("wa.me/")) trackConversion(CONVERSION_WHATSAPP);
   });
+
+  // Google adds one of these to the address when someone arrives by clicking an ad. Not noted for visitors who decline.
+  function requestSource() {
+    try { if (localStorage.getItem(COOKIE_KEY) === "no") return ""; } catch (err) {}
+    const q = new URLSearchParams(location.search);
+    return ["gclid", "gbraid", "wbraid"].some((k) => q.get(k)) ? "Google ad" : "";
+  }
 
   let mapLink = "";
 
@@ -571,6 +578,7 @@ Details: ${v("message") || "-"}
     logRequest({
       event: "request", ref, name: v("name"), phone: v("phone"), service: v("service"),
       vehicle: v("vehicle"), location: v("location"), map: mapLink, details: v("message"),
+      source: requestSource(),
     });
     showResponse(req);
   });

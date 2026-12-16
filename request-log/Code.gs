@@ -15,12 +15,15 @@
  * The website sends:
  *   event "request"  -> a new row
  *   event "sent"     -> customer tapped Send via WhatsApp/Text (fills "Send tapped")
+ * "Came from" says "Google ad" when the customer arrived by clicking an ad (blank = not from an ad, or unknown).
  * Fill in "Status" yourself (e.g. Approved, Paid, Dispatched, Done, Declined).
  * Always check Square for the reservation payment before dispatching.
+ *
+ * @OnlyCurrentDoc  (limits this script to this one spreadsheet)
  */
 
 const HEADERS = ["Received", "Ref", "Name", "Phone", "Service", "Vehicle", "Location", "Map",
-                 "Details", "Send tapped", "Status"];
+                 "Details", "Send tapped", "Status", "Came from"];
 const MAX = 2000; // longest text kept per field
 
 function doPost(e) {
@@ -35,7 +38,8 @@ function doPost(e) {
 
     if (d.event === "request") {
       sheet.appendRow([now, ref, clean_(d.name), clean_(d.phone), clean_(d.service), clean_(d.vehicle),
-                       clean_(d.location), clean_(d.map), clean_(d.details), "", "New"]);
+                       clean_(d.location), clean_(d.map), clean_(d.details), "", "New",
+                       d.source === "Google ad" ? "Google ad" : ""]);
       return reply_("ok");
     }
     const row = findRow_(sheet, ref);
